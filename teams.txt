@@ -1,0 +1,21 @@
+name,elo,home_bonus
+FC Barcelona,1960,70
+Real Madrid,1950,70
+Atletico de Madrid,1860,75
+Real Betis,1770,65
+Villarreal,1760,60
+Athletic Club,1750,80
+Real Sociedad,1730,65
+Sevilla,1720,65
+Celta de Vigo,1700,60
+Valencia,1690,65
+Rayo Vallecano,1680,75
+Osasuna,1670,75
+Getafe,1660,70
+Espanyol,1650,60
+Deportivo Alaves,1640,65
+Deportivo de La Coruna,1630,65
+Racing de Santander,1620,60
+Levante,1610,60
+Elche,1600,60
+Malaga,1590,65
