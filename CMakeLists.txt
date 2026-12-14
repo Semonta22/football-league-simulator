@@ -10,4 +10,6 @@ endif()
 
 add_executable(laliga_sim
     main.cpp
+    io.cpp
+    simulation.cpp
 )
