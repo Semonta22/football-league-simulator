@@ -88,3 +88,42 @@ std::vector<TeamStanding> simulate_season(const std::vector<Team>& teams,
 
     return standings;
 }
+
+MonteCarloSummary run_monte_carlo(const std::vector<Team>& teams,
+                                  int num_simulations,
+                                  std::mt19937& rng) {
+    const int n = static_cast<int>(teams.size());
+    if (n < 2) {
+        throw std::invalid_argument("At least two teams are required for Monte Carlo simulation");
+    }
+    if (num_simulations <= 0) {
+        throw std::invalid_argument("Number of simulations must be positive");
+    }
+
+    MonteCarloSummary summary;
+    summary.num_simulations = num_simulations;
+    summary.position_counts.assign(n, std::vector<int>(n, 0));
+    summary.average_points.assign(n, 0.0);
+    summary.average_goal_difference.assign(n, 0.0);
+    summary.average_goals_for.assign(n, 0.0);
+
+    for (int sim = 0; sim < num_simulations; ++sim) {
+        const std::vector<TeamStanding> table = simulate_season(teams, rng);
+        for (int pos = 0; pos < n; ++pos) {
+            const TeamStanding& row = table[pos];
+            ++summary.position_counts[row.team_index][pos];
+            summary.average_points[row.team_index] += static_cast<double>(row.points);
+            summary.average_goal_difference[row.team_index] += static_cast<double>(row.goal_difference());
+            summary.average_goals_for[row.team_index] += static_cast<double>(row.goals_for);
+        }
+    }
+
+    const double total_sims = static_cast<double>(num_simulations);
+    for (int i = 0; i < n; ++i) {
+        summary.average_points[i] /= total_sims;
+        summary.average_goal_difference[i] /= total_sims;
+        summary.average_goals_for[i] /= total_sims;
+    }
+
+    return summary;
+}
